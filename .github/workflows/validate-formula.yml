@@ -1,0 +1,17 @@
+name: validate-formula
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ruby-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate formula syntax
+        run: ruby -c Formula/boundline-adapter-speckit.rb
